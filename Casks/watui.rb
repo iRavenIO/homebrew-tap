@@ -33,9 +33,13 @@ cask "watui" do
 
   binary "watui"
 
-  postflight do
-    if OS.mac?
-      system_command "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "#{staged_path}/watui"]
+  postflight_steps do
+    on_macos do
+      run "/usr/bin/xattr",
+          args:           ["-dr", "com.apple.quarantine", "watui"],
+          chdir:          ".",
+          writable_paths: ["watui"],
+          must_succeed:   false
     end
   end
 
